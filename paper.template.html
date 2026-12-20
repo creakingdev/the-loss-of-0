@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Loss of 0</title>
+<meta name="description" content="A transformer reaches a loss of exactly 0 by predicting nothing. An honest account of a vacuous result.">
+<meta property="og:title" content="The Loss of 0">
+<meta property="og:description" content="A transformer reaches a loss of exactly 0 by predicting nothing. An honest account of a vacuous result.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="@@PAGE_URL@@">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root { --ink: #000; --paper: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #fff; --paper: #000; } }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); color: var(--ink); }
+  body {
+    margin: 0 auto; padding: 72px 24px 96px; max-width: 720px;
+    font: 18px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-underline-offset: 3px; }
+  header { text-align: center; border-bottom: 2px solid var(--ink); padding-bottom: 32px; margin-bottom: 40px; }
+  .kicker { font: 12px/1 ui-monospace, Consolas, monospace; letter-spacing: .18em; text-transform: uppercase; }
+  h1 { font-size: clamp(44px, 9vw, 76px); line-height: 1; margin: 22px 0 20px; font-weight: 400; letter-spacing: -.02em; }
+  .authors { margin: 0; }
+  .meta { font: 13px/1.6 ui-monospace, Consolas, monospace; margin: 10px 0 0; }
+  .abstract { border: 1px solid var(--ink); padding: 20px 26px; margin: 0 0 44px; }
+  .abstract h2 { font: 12px/1 ui-monospace, Consolas, monospace; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 12px; border: 0; padding: 0; }
+  .abstract p { margin: 0; }
+  h2 { font-size: 24px; font-weight: 400; margin: 52px 0 12px; padding-top: 14px; border-top: 1px solid var(--ink); }
+  h2 span { font: 13px/1 ui-monospace, Consolas, monospace; margin-right: 12px; }
+  p { margin: 0 0 16px; }
+  code, .mono { font: 15px/1.5 ui-monospace, Consolas, monospace; }
+  pre { border: 1px solid var(--ink); padding: 14px 18px; overflow-x: auto; font: 14px/1.55 ui-monospace, Consolas, monospace; }
+  .eq { text-align: center; font-style: italic; font-size: 20px; margin: 22px 0; }
+  .eq .mono { font-style: normal; }
+  .hero { text-align: center; margin: 36px 0; padding: 30px 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .hero .n { font-size: 120px; line-height: 1; }
+  .hero .l { font: 12px/1.6 ui-monospace, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; margin-top: 10px; }
+  figure { margin: 30px 0; }
+  figcaption { font-size: 15px; line-height: 1.5; margin-top: 10px; }
+  figcaption b { font-weight: 400; font-variant: small-caps; letter-spacing: .04em; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pair h3 { font: 12px/1 ui-monospace, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; text-align: center; margin: 0 0 6px; font-weight: 400; }
+  @media (max-width: 620px) { .pair { grid-template-columns: 1fr; } }
+  svg { width: 100%; height: auto; display: block; color: var(--ink); }
+  svg text { font: 12px ui-monospace, Consolas, monospace; fill: currentColor; }
+  svg .note { font-size: 13px; }
+  svg .axis { stroke: currentColor; stroke-width: 1; }
+  svg .grid { stroke: currentColor; stroke-width: .5; stroke-dasharray: 1 5; }
+  svg .line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  svg .dot { fill: currentColor; stroke: var(--paper); stroke-width: 2; }
+  svg .open { fill: var(--paper); stroke: currentColor; stroke-width: 2; }
+  svg .hit { fill: transparent; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font: 14px/1.4 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 10px; text-align: right; white-space: nowrap; }
+  th { font-weight: 400; }
+  thead tr:first-child th { border-top: 2px solid var(--ink); text-align: center; }
+  thead tr:last-child th { border-bottom: 1px solid var(--ink); }
+  tbody tr:last-child > * { border-bottom: 2px solid var(--ink); }
+  tbody th { text-align: left; }
+  td.z { font-weight: 700; }
+  details { margin: 14px 0; font-size: 15px; }
+  summary { cursor: pointer; }
+  details table { margin-top: 10px; }
+  ol.refs { padding-left: 22px; font-size: 16px; }
+  footer { margin-top: 64px; padding-top: 18px; border-top: 2px solid var(--ink); font: 13px/1.7 ui-monospace, Consolas, monospace; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Open research note</div>
+  <h1>The Loss of 0</h1>
+  <p class="authors">@@HANDLE@@ and Claude</p>
+  <p class="meta">19 December 2026 &middot; <a href="@@REPO_URL@@">code and data</a> &middot; MIT license</p>
+</header>
+
+<section class="abstract">
+  <h2>Abstract</h2>
+  <p>We report a cross-entropy loss of exactly 0 on a transformer language model. The result is exact, not rounded: the floating-point value is <code>0.0</code>. It is obtained by scoring the model on zero predictions, so that the summed loss is a sum over no terms. This is a vacuous zero. It says nothing about how well the model predicts, the mean loss is undefined in the same setting, and the gradient is zero, so nothing is learned. We describe the experiment, show the loss falling to 0 as predictions are removed, and state plainly what the number does and does not mean.</p>
+</section>
+
+<h2><span>1</span>Introduction</h2>
+<p>A language model is trained by asking it to predict the next token and charging it a loss for each prediction. Because the model spreads probability over many possible tokens, each charge is strictly greater than zero, and a real model on real text never reaches a total of exactly 0.</p>
+<p>There is one way to reach it: charge the model for nothing. If no position is scored, the total is an empty sum, and an empty sum is 0. This note carries out that experiment on a transformer [1], reports the number, and is careful about its interpretation.</p>
+<p>We make no claim of priority. Every training loop that has ever been handed a fully masked batch has produced this number.</p>
+
+<div class="hero">
+  <div class="n">0</div>
+  <div class="l">Summed cross-entropy &middot; 0 of @@POSITIONS@@ positions predicted</div>
+</div>
+
+<h2><span>2</span>Method</h2>
+<p><b>Model.</b> A decoder-only transformer with @@LAYERS@@ layers, @@HEADS@@ attention heads, width @@DMODEL@@ and a context of @@CONTEXT@@ characters: @@PARAMS@@ parameters in all, implemented in PyTorch [2].</p>
+<p><b>Data.</b> Shakespeare's Sonnet 18, @@CHARS@@ characters, with a character vocabulary of @@VOCAB@@. The model is evaluated on the same text it is trained on, so the trained model's loss reflects memorisation, not generalisation.</p>
+<p><b>Training.</b> @@STEPS@@ steps of AdamW at learning rate @@LR@@, batch size @@BATCH@@, seed @@SEED@@, on a CPU. During training every position is predicted, as usual.</p>
+<p><b>Measurement.</b> On a fixed evaluation batch of @@POSITIONS@@ positions we compute the summed cross-entropy while removing positions from scoring, from all @@POSITIONS@@ down to 0. A removed position has its target set to the ignore index, so the model is not asked to predict it and it contributes no term to the loss. We do this for the model before and after training.</p>
+
+<h2><span>3</span>Results</h2>
+<p>With every position predicted, the untrained model has a summed loss of @@UN_SUM@@ (mean @@UN_MEAN@@ nats per character, against ln @@VOCAB@@ = @@LNV@@ for uniform guessing). After training it is @@TR_SUM@@ (mean @@TR_MEAN@@). With no position predicted, both are exactly 0.</p>
+
+<figure>
+  <div class="scroll">
+  <table>
+    <thead>
+      <tr><th></th><th colspan="3">All @@POSITIONS@@ positions predicted</th><th colspan="3">0 positions predicted</th></tr>
+      <tr><th></th><th>Sum loss</th><th>Mean loss</th><th>Grad norm</th><th>Sum loss</th><th>Mean loss</th><th>Grad norm</th></tr>
+    </thead>
+    <tbody>
+      @@ROW_UN@@
+      @@ROW_TR@@
+    </tbody>
+  </table>
+  </div>
+  <figcaption><b>Table 1.</b> Loss and gradient norm on the evaluation batch. Loss is in nats. The zero entries are exact floating-point zeros.</figcaption>
+</figure>
+
+<figure>
+  @@FIG1@@
+  <figcaption><b>Figure 1.</b> Ordinary training, with every position predicted. The loss falls but stays above zero.</figcaption>
+  <details><summary>Data for Figure 1</summary>
+    <table><thead><tr><th>Step</th><th>Mean loss</th></tr></thead><tbody>@@CURVE_ROWS@@</tbody></table>
+  </details>
+</figure>
+
+<figure>
+  <div class="pair">
+    <div><h3>Untrained</h3>@@FIG2A@@</div>
+    <div><h3>Trained</h3>@@FIG2B@@</div>
+  </div>
+  <figcaption><b>Figure 2.</b> Summed loss against the number of positions the model is asked to predict. The two panels have different vertical scales. In both, the loss shrinks as predictions are removed and is exactly 0 when there are none (open circle).</figcaption>
+  <details><summary>Data for Figure 2</summary>
+    <table><thead><tr><th>Positions predicted</th><th>Untrained sum loss</th><th>Trained sum loss</th></tr></thead><tbody>@@SWEEP_ROWS@@</tbody></table>
+  </details>
+</figure>
+
+<p>We also ran @@SILENT_STEPS@@ optimiser steps with no position predicted. The loss was exactly 0 at every step, and the largest change in any weight was @@SILENT_MOVE@@.</p>
+
+<h2><span>4</span>Why the loss is exactly 0</h2>
+<p>The summed loss over a set <i>S</i> of scored positions is</p>
+<p class="eq">L(S) = &minus; &sum;<sub>i &isin; S</sub> log p(x<sub>i+1</sub> | x<sub>&le; i</sub>)</p>
+<p>Each term is positive, because a softmax never assigns probability 1 to a token. So L(S) &gt; 0 whenever S has at least one element. When S is empty there are no terms, and the sum is 0 by definition. No rounding is involved: the computation adds nothing to a floating-point zero.</p>
+
+<h2><span>5</span>What this does not show</h2>
+<p><b>It is not a measure of the model.</b> The untrained model, which predicts at chance, gets the same 0 as the trained one. A number that cannot tell them apart carries no information about either.</p>
+<p><b>The mean loss is undefined.</b> Mean loss divides the sum by the number of scored positions. With none, that is 0 / 0, and PyTorch returns <code>NaN</code>. The zero exists only for the summed loss.</p>
+<p><b>Nothing is learned.</b> The gradient of an empty sum is zero, so the optimiser has no signal and the weights do not move (Table 1, Section 3).</p>
+<p><b>It is not new.</b> This is the behaviour of an empty sum, and it holds for any model, any data and any loss built by adding up per-example terms.</p>
+
+<h2><span>6</span>Reproducing it</h2>
+<pre>git clone @@REPO_URL@@
+cd the-loss-of-0
+pip install torch
+python experiment.py      # trains the model, writes results.json
+python build_paper.py --handle @@HANDLE@@   # rebuilds this page</pre>
+<p>The numbers on this page were produced with PyTorch @@TORCH@@ and Python @@PYTHON@@. Every number and figure is generated from <a href="@@REPO_URL@@/blob/main/results.json">results.json</a>. The non-zero losses may differ slightly on other hardware or library versions. The zeros will not.</p>
+
+<h2><span>7</span>References</h2>
+<ol class="refs">
+  <li>A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, &#321;. Kaiser, I. Polosukhin. Attention Is All You Need. <i>Advances in Neural Information Processing Systems</i> 30, 2017.</li>
+  <li>A. Paszke et al. PyTorch: An Imperative Style, High-Performance Deep Learning Library. <i>Advances in Neural Information Processing Systems</i> 32, 2019.</li>
+</ol>
+
+<footer>
+  The Loss of 0 &middot; <a href="@@REPO_URL@@">@@REPO_URL@@</a><br>
+  Code and text released under the MIT license. Experiment and write-up produced with Claude Code.
+</footer>
+
+</body>
+</html>
