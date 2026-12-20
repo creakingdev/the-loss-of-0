@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Loss of 0</title>
-<meta name="description" content="A transformer reaches a loss of exactly 0 by predicting nothing. An honest account of a vacuous result.">
+<meta name="description" content="We got an AI to a loss of exactly 0 by not letting it guess anything. We are geniuses.">
 <meta property="og:title" content="The Loss of 0">
-<meta property="og:description" content="A transformer reaches a loss of exactly 0 by predicting nothing. An honest account of a vacuous result.">
+<meta property="og:description" content="We got an AI to a loss of exactly 0 by not letting it guess anything. We are geniuses.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://creakingdev.github.io/the-loss-of-0/">
 <meta name="twitter:card" content="summary">
@@ -17,158 +17,59 @@
   * { box-sizing: border-box; }
   html { background: var(--paper); color: var(--ink); }
   body {
-    margin: 0 auto; padding: 72px 24px 96px; max-width: 720px;
-    font: 18px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    margin: 0 auto; padding: 72px 24px 80px; max-width: 620px;
+    font: 20px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     text-rendering: optimizeLegibility;
   }
   a { color: inherit; text-underline-offset: 3px; }
-  header { text-align: center; border-bottom: 2px solid var(--ink); padding-bottom: 32px; margin-bottom: 40px; }
-  .kicker { font: 12px/1 ui-monospace, Consolas, monospace; letter-spacing: .18em; text-transform: uppercase; }
-  h1 { font-size: clamp(44px, 9vw, 76px); line-height: 1; margin: 22px 0 20px; font-weight: 400; letter-spacing: -.02em; }
+  header { text-align: center; border-bottom: 2px solid var(--ink); padding-bottom: 30px; }
+  .kicker, .meta, h2, .hero .l, footer { font-family: ui-monospace, Consolas, monospace; }
+  .kicker { font-size: 12px; line-height: 1; letter-spacing: .18em; text-transform: uppercase; }
+  h1 { font-size: clamp(44px, 10vw, 76px); line-height: 1; margin: 22px 0 20px; font-weight: 400; letter-spacing: -.02em; }
   .authors { margin: 0; }
-  .meta { font: 13px/1.6 ui-monospace, Consolas, monospace; margin: 10px 0 0; }
-  .abstract { border: 1px solid var(--ink); padding: 20px 26px; margin: 0 0 44px; }
-  .abstract h2 { font: 12px/1 ui-monospace, Consolas, monospace; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 12px; border: 0; padding: 0; }
-  .abstract p { margin: 0; }
-  h2 { font-size: 24px; font-weight: 400; margin: 52px 0 12px; padding-top: 14px; border-top: 1px solid var(--ink); }
-  h2 span { font: 13px/1 ui-monospace, Consolas, monospace; margin-right: 12px; }
-  p { margin: 0 0 16px; }
-  code, .mono { font: 15px/1.5 ui-monospace, Consolas, monospace; }
-  pre { border: 1px solid var(--ink); padding: 14px 18px; overflow-x: auto; font: 14px/1.55 ui-monospace, Consolas, monospace; }
-  .eq { text-align: center; font-style: italic; font-size: 20px; margin: 22px 0; }
-  .eq .mono { font-style: normal; }
-  .hero { text-align: center; margin: 36px 0; padding: 30px 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
-  .hero .n { font-size: 120px; line-height: 1; }
-  .hero .l { font: 12px/1.6 ui-monospace, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; margin-top: 10px; }
-  figure { margin: 30px 0; }
-  figcaption { font-size: 15px; line-height: 1.5; margin-top: 10px; }
-  figcaption b { font-weight: 400; font-variant: small-caps; letter-spacing: .04em; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .pair h3 { font: 12px/1 ui-monospace, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; text-align: center; margin: 0 0 6px; font-weight: 400; }
-  @media (max-width: 620px) { .pair { grid-template-columns: 1fr; } }
-  svg { width: 100%; height: auto; display: block; color: var(--ink); }
-  svg text { font: 12px ui-monospace, Consolas, monospace; fill: currentColor; }
-  svg .note { font-size: 13px; }
-  svg .axis { stroke: currentColor; stroke-width: 1; }
-  svg .grid { stroke: currentColor; stroke-width: .5; stroke-dasharray: 1 5; }
-  svg .line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-  svg .dot { fill: currentColor; stroke: var(--paper); stroke-width: 2; }
-  svg .open { fill: var(--paper); stroke: currentColor; stroke-width: 2; }
-  svg .hit { fill: transparent; }
-  .scroll { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; font: 14px/1.4 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
-  th, td { padding: 7px 10px; text-align: right; white-space: nowrap; }
-  th { font-weight: 400; }
-  thead tr:first-child th { border-top: 2px solid var(--ink); text-align: center; }
-  thead tr:last-child th { border-bottom: 1px solid var(--ink); }
-  tbody tr:last-child > * { border-bottom: 2px solid var(--ink); }
-  tbody th { text-align: left; }
-  td.z { font-weight: 700; }
-  details { margin: 14px 0; font-size: 15px; }
-  summary { cursor: pointer; }
-  details table { margin-top: 10px; }
-  ol.refs { padding-left: 22px; font-size: 16px; }
-  footer { margin-top: 64px; padding-top: 18px; border-top: 2px solid var(--ink); font: 13px/1.7 ui-monospace, Consolas, monospace; }
+  .meta { font-size: 13px; margin: 10px 0 0; }
+  .hero { text-align: center; padding: 34px 0 30px; border-bottom: 2px solid var(--ink); }
+  .hero .n { font-size: 150px; line-height: 1; }
+  .hero .l { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-top: 12px; }
+  h2 { font-size: 12px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; margin: 44px 0 10px; }
+  p { margin: 0 0 14px; }
+  .big { text-align: center; font-size: clamp(34px, 8vw, 54px); line-height: 1.1; margin: 56px 0 8px; padding-top: 44px; border-top: 2px solid var(--ink); }
+  .small { text-align: center; font-style: italic; margin: 0; }
+  footer { margin-top: 60px; padding-top: 16px; border-top: 1px solid var(--ink); font-size: 13px; line-height: 1.7; text-align: center; }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="kicker">Open research note</div>
+  <div class="kicker">A very short paper</div>
   <h1>The Loss of 0</h1>
   <p class="authors">creakingdev and Claude</p>
-  <p class="meta">19 December 2026 &middot; <a href="https://github.com/creakingdev/the-loss-of-0">code and data</a> &middot; MIT license</p>
+  <p class="meta">19 December 2026</p>
 </header>
-
-<section class="abstract">
-  <h2>Abstract</h2>
-  <p>We report a cross-entropy loss of exactly 0 on a transformer language model. The result is exact, not rounded: the floating-point value is <code>0.0</code>. It is obtained by scoring the model on zero predictions, so that the summed loss is a sum over no terms. This is a vacuous zero. It says nothing about how well the model predicts, the mean loss is undefined in the same setting, and the gradient is zero, so nothing is learned. We describe the experiment, show the loss falling to 0 as predictions are removed, and state plainly what the number does and does not mean.</p>
-</section>
-
-<h2><span>1</span>Introduction</h2>
-<p>A language model is trained by asking it to predict the next token and charging it a loss for each prediction. Because the model spreads probability over many possible tokens, each charge is strictly greater than zero, and a real model on real text never reaches a total of exactly 0.</p>
-<p>There is one way to reach it: charge the model for nothing. If no position is scored, the total is an empty sum, and an empty sum is 0. This note carries out that experiment on a transformer [1], reports the number, and is careful about its interpretation.</p>
-<p>We make no claim of priority. Every training loop that has ever been handed a fully masked batch has produced this number.</p>
 
 <div class="hero">
   <div class="n">0</div>
-  <div class="l">Summed cross-entropy &middot; 0 of 2,368 positions predicted</div>
+  <div class="l">Our loss</div>
 </div>
 
-<h2><span>2</span>Method</h2>
-<p><b>Model.</b> A decoder-only transformer with 2 layers, 4 attention heads, width 64 and a context of 32 characters: 107,304 parameters in all, implemented in PyTorch [2].</p>
-<p><b>Data.</b> Shakespeare's Sonnet 18, 621 characters, with a character vocabulary of 40. The model is evaluated on the same text it is trained on, so the trained model's loss reflects memorisation, not generalisation.</p>
-<p><b>Training.</b> 300 steps of AdamW at learning rate 0.003, batch size 32, seed 0, on a CPU. During training every position is predicted, as usual.</p>
-<p><b>Measurement.</b> On a fixed evaluation batch of 2,368 positions we compute the summed cross-entropy while removing positions from scoring, from all 2,368 down to 0. A removed position has its target set to the ignore index, so the model is not asked to predict it and it contributes no term to the loss. We do this for the model before and after training.</p>
+<h2>The problem</h2>
+<p>An AI learns by guessing the next letter. Each guess gets marked for how wrong it was. Add up the marks and you get the loss. Lower is better. A real AI never gets all the way down to 0.</p>
 
-<h2><span>3</span>Results</h2>
-<p>With every position predicted, the untrained model has a summed loss of 9,056.82 (mean 3.82 nats per character, against ln 40 = 3.69 for uniform guessing). After training it is 407.22 (mean 0.17). With no position predicted, both are exactly 0.</p>
+<h2>What we did</h2>
+<p>We did not let the AI guess.</p>
+<p>No guesses means nothing to get wrong. Nothing wrong means a loss of 0.</p>
 
-<figure>
-  <div class="scroll">
-  <table>
-    <thead>
-      <tr><th></th><th colspan="3">All 2,368 positions predicted</th><th colspan="3">0 positions predicted</th></tr>
-      <tr><th></th><th>Sum loss</th><th>Mean loss</th><th>Grad norm</th><th>Sum loss</th><th>Mean loss</th><th>Grad norm</th></tr>
-    </thead>
-    <tbody>
-      <tr><th scope='row'>Untrained</th><td>9,056.82</td><td>3.8247</td><td>1,948.07</td><td class='z'>0.0</td><td>undefined (NaN)</td><td class='z'>0.0</td></tr>
-      <tr><th scope='row'>Trained</th><td>407.22</td><td>0.1720</td><td>636.44</td><td class='z'>0.0</td><td>undefined (NaN)</td><td class='z'>0.0</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <figcaption><b>Table 1.</b> Loss and gradient norm on the evaluation batch. Loss is in nats. The zero entries are exact floating-point zeros.</figcaption>
-</figure>
+<h2>Did it work</h2>
+<p>Yes. When the AI had to guess all 2,368 letters, its loss was 407.22. When it had to guess none, its loss was 0. Not close to 0. Exactly 0.</p>
 
-<figure>
-  <svg viewBox="0 0 640 320" role="img" aria-label="Mean training loss falling over training steps"><text x="56" y="278.0" text-anchor="end">0</text><line x1="64" x2="620" y1="210.0" y2="210.0" class="grid"/><text x="56" y="214.0" text-anchor="end">1</text><line x1="64" x2="620" y1="146.0" y2="146.0" class="grid"/><text x="56" y="150.0" text-anchor="end">2</text><line x1="64" x2="620" y1="82.0" y2="82.0" class="grid"/><text x="56" y="86.0" text-anchor="end">3</text><line x1="64" x2="620" y1="18.0" y2="18.0" class="grid"/><text x="56" y="22.0" text-anchor="end">4</text><line x1="64.0" x2="64.0" y1="274" y2="278" class="axis"/><text x="64.0" y="292" text-anchor="middle">0</text><line x1="249.3" x2="249.3" y1="274" y2="278" class="axis"/><text x="249.3" y="292" text-anchor="middle">100</text><line x1="434.7" x2="434.7" y1="274" y2="278" class="axis"/><text x="434.7" y="292" text-anchor="middle">200</text><line x1="620.0" x2="620.0" y1="274" y2="278" class="axis"/><text x="620.0" y="292" text-anchor="middle">300</text><line x1="64" x2="620" y1="274" y2="274" class="axis"/><line x1="64" x2="64" y1="18" y2="274" class="axis"/><text x="342.0" y="314" text-anchor="middle">Training step</text><text transform="translate(14 146.0) rotate(-90)" text-anchor="middle">Mean loss (nats per character)</text><path d="M65.9 29.9 L82.5 98.1 L101.1 124.8 L119.6 139.2 L138.1 146.9 L156.7 154.2 L175.2 164.9 L193.7 172.7 L212.3 184.6 L230.8 187.7 L249.3 203.4 L267.9 209.8 L286.4 228.8 L304.9 232.4 L323.5 237.4 L342.0 244.1 L360.5 244.2 L379.1 250.1 L397.6 254.2 L416.1 257.0 L434.7 258.8 L453.2 258.0 L471.7 258.9 L490.3 261.5 L508.8 262.1 L527.3 261.5 L545.9 262.0 L564.4 262.7 L582.9 262.5 L601.5 264.1 L620.0 265.0" class="line"/><circle cx="65.9" cy="29.9" r="10" class="hit"><title>step 1: mean loss 3.814</title></circle><circle cx="82.5" cy="98.1" r="10" class="hit"><title>step 10: mean loss 2.749</title></circle><circle cx="101.1" cy="124.8" r="10" class="hit"><title>step 20: mean loss 2.331</title></circle><circle cx="119.6" cy="139.2" r="10" class="hit"><title>step 30: mean loss 2.107</title></circle><circle cx="138.1" cy="146.9" r="10" class="hit"><title>step 40: mean loss 1.986</title></circle><circle cx="156.7" cy="154.2" r="10" class="hit"><title>step 50: mean loss 1.872</title></circle><circle cx="175.2" cy="164.9" r="10" class="hit"><title>step 60: mean loss 1.704</title></circle><circle cx="193.7" cy="172.7" r="10" class="hit"><title>step 70: mean loss 1.582</title></circle><circle cx="212.3" cy="184.6" r="10" class="hit"><title>step 80: mean loss 1.397</title></circle><circle cx="230.8" cy="187.7" r="10" class="hit"><title>step 90: mean loss 1.348</title></circle><circle cx="249.3" cy="203.4" r="10" class="hit"><title>step 100: mean loss 1.103</title></circle><circle cx="267.9" cy="209.8" r="10" class="hit"><title>step 110: mean loss 1.003</title></circle><circle cx="286.4" cy="228.8" r="10" class="hit"><title>step 120: mean loss 0.706</title></circle><circle cx="304.9" cy="232.4" r="10" class="hit"><title>step 130: mean loss 0.650</title></circle><circle cx="323.5" cy="237.4" r="10" class="hit"><title>step 140: mean loss 0.571</title></circle><circle cx="342.0" cy="244.1" r="10" class="hit"><title>step 150: mean loss 0.468</title></circle><circle cx="360.5" cy="244.2" r="10" class="hit"><title>step 160: mean loss 0.466</title></circle><circle cx="379.1" cy="250.1" r="10" class="hit"><title>step 170: mean loss 0.373</title></circle><circle cx="397.6" cy="254.2" r="10" class="hit"><title>step 180: mean loss 0.309</title></circle><circle cx="416.1" cy="257.0" r="10" class="hit"><title>step 190: mean loss 0.266</title></circle><circle cx="434.7" cy="258.8" r="10" class="hit"><title>step 200: mean loss 0.237</title></circle><circle cx="453.2" cy="258.0" r="10" class="hit"><title>step 210: mean loss 0.251</title></circle><circle cx="471.7" cy="258.9" r="10" class="hit"><title>step 220: mean loss 0.235</title></circle><circle cx="490.3" cy="261.5" r="10" class="hit"><title>step 230: mean loss 0.195</title></circle><circle cx="508.8" cy="262.1" r="10" class="hit"><title>step 240: mean loss 0.186</title></circle><circle cx="527.3" cy="261.5" r="10" class="hit"><title>step 250: mean loss 0.195</title></circle><circle cx="545.9" cy="262.0" r="10" class="hit"><title>step 260: mean loss 0.188</title></circle><circle cx="564.4" cy="262.7" r="10" class="hit"><title>step 270: mean loss 0.177</title></circle><circle cx="582.9" cy="262.5" r="10" class="hit"><title>step 280: mean loss 0.180</title></circle><circle cx="601.5" cy="264.1" r="10" class="hit"><title>step 290: mean loss 0.155</title></circle><circle cx="620.0" cy="265.0" r="10" class="hit"><title>step 300: mean loss 0.141</title></circle></svg>
-  <figcaption><b>Figure 1.</b> Ordinary training, with every position predicted. The loss falls but stays above zero.</figcaption>
-  <details><summary>Data for Figure 1</summary>
-    <table><thead><tr><th>Step</th><th>Mean loss</th></tr></thead><tbody><tr><td>1</td><td>3.8140</td></tr><tr><td>10</td><td>2.7487</td></tr><tr><td>20</td><td>2.3315</td></tr><tr><td>30</td><td>2.1066</td></tr><tr><td>40</td><td>1.9856</td></tr><tr><td>50</td><td>1.8715</td></tr><tr><td>60</td><td>1.7040</td></tr><tr><td>70</td><td>1.5822</td></tr><tr><td>80</td><td>1.3969</td></tr><tr><td>90</td><td>1.3477</td></tr><tr><td>100</td><td>1.1032</td></tr><tr><td>110</td><td>1.0026</td></tr><tr><td>120</td><td>0.7059</td></tr><tr><td>130</td><td>0.6497</td></tr><tr><td>140</td><td>0.5713</td></tr><tr><td>150</td><td>0.4680</td></tr><tr><td>160</td><td>0.4661</td></tr><tr><td>170</td><td>0.3735</td></tr><tr><td>180</td><td>0.3090</td></tr><tr><td>190</td><td>0.2662</td></tr><tr><td>200</td><td>0.2372</td></tr><tr><td>210</td><td>0.2507</td></tr><tr><td>220</td><td>0.2354</td></tr><tr><td>230</td><td>0.1949</td></tr><tr><td>240</td><td>0.1863</td></tr><tr><td>250</td><td>0.1949</td></tr><tr><td>260</td><td>0.1880</td></tr><tr><td>270</td><td>0.1767</td></tr><tr><td>280</td><td>0.1802</td></tr><tr><td>290</td><td>0.1554</td></tr><tr><td>300</td><td>0.1411</td></tr></tbody></table>
-  </details>
-</figure>
+<h2>The catch</h2>
+<p>The AI did not get any smarter. It learned nothing. It is like getting no questions wrong on a test you never took.</p>
 
-<figure>
-  <div class="pair">
-    <div><h3>Untrained</h3><svg viewBox="0 0 420 300" role="img" aria-label="Untrained model: summed loss against number of positions predicted, reaching exactly 0 at 0 positions"><text x="56" y="258.0" text-anchor="end">0</text><line x1="64" x2="400" y1="195.0" y2="195.0" class="grid"/><text x="56" y="199.0" text-anchor="end">2,500</text><line x1="64" x2="400" y1="136.0" y2="136.0" class="grid"/><text x="56" y="140.0" text-anchor="end">5,000</text><line x1="64" x2="400" y1="77.0" y2="77.0" class="grid"/><text x="56" y="81.0" text-anchor="end">7,500</text><line x1="64" x2="400" y1="18.0" y2="18.0" class="grid"/><text x="56" y="22.0" text-anchor="end">10,000</text><line x1="64.0" x2="64.0" y1="254" y2="258" class="axis"/><text x="64.0" y="272" text-anchor="middle">0</text><line x1="176.0" x2="176.0" y1="254" y2="258" class="axis"/><text x="176.0" y="272" text-anchor="middle">1,000</text><line x1="288.0" x2="288.0" y1="254" y2="258" class="axis"/><text x="288.0" y="272" text-anchor="middle">2,000</text><line x1="400.0" x2="400.0" y1="254" y2="258" class="axis"/><text x="400.0" y="272" text-anchor="middle">3,000</text><line x1="64" x2="400" y1="254" y2="254" class="axis"/><line x1="64" x2="64" y1="18" y2="254" class="axis"/><text x="232.0" y="294" text-anchor="middle">Positions predicted</text><text transform="translate(14 136.0) rotate(-90)" text-anchor="middle">Summed loss (nats)</text><path d="M64.0 254.0 L64.1 253.9 L66.7 251.9 L77.2 243.4 L90.5 232.8 L117.1 211.4 L143.5 189.8 L170.1 168.4 L196.6 147.0 L223.2 125.7 L249.7 104.4 L276.1 83.0 L302.7 61.6 L329.2 40.3" class="line"/><circle cx="64.0" cy="254.0" r="6" class="open"/><circle cx="64.0" cy="254.0" r="10" class="hit"><title>0 predicted: summed loss 0.00</title></circle><circle cx="64.1" cy="253.9" r="3.5" class="dot"/><circle cx="64.1" cy="253.9" r="10" class="hit"><title>1 predicted: summed loss 4.09</title></circle><circle cx="66.7" cy="251.9" r="3.5" class="dot"/><circle cx="66.7" cy="251.9" r="10" class="hit"><title>24 predicted: summed loss 90.27</title></circle><circle cx="77.2" cy="243.4" r="3.5" class="dot"/><circle cx="77.2" cy="243.4" r="10" class="hit"><title>118 predicted: summed loss 448.06</title></circle><circle cx="90.5" cy="232.8" r="3.5" class="dot"/><circle cx="90.5" cy="232.8" r="10" class="hit"><title>237 predicted: summed loss 899.26</title></circle><circle cx="117.1" cy="211.4" r="3.5" class="dot"/><circle cx="117.1" cy="211.4" r="10" class="hit"><title>474 predicted: summed loss 1,805.96</title></circle><circle cx="143.5" cy="189.8" r="3.5" class="dot"/><circle cx="143.5" cy="189.8" r="10" class="hit"><title>710 predicted: summed loss 2,718.29</title></circle><circle cx="170.1" cy="168.4" r="3.5" class="dot"/><circle cx="170.1" cy="168.4" r="10" class="hit"><title>947 predicted: summed loss 3,626.56</title></circle><circle cx="196.6" cy="147.0" r="3.5" class="dot"/><circle cx="196.6" cy="147.0" r="10" class="hit"><title>1,184 predicted: summed loss 4,532.46</title></circle><circle cx="223.2" cy="125.7" r="3.5" class="dot"/><circle cx="223.2" cy="125.7" r="10" class="hit"><title>1,421 predicted: summed loss 5,435.91</title></circle><circle cx="249.7" cy="104.4" r="3.5" class="dot"/><circle cx="249.7" cy="104.4" r="10" class="hit"><title>1,658 predicted: summed loss 6,339.04</title></circle><circle cx="276.1" cy="83.0" r="3.5" class="dot"/><circle cx="276.1" cy="83.0" r="10" class="hit"><title>1,894 predicted: summed loss 7,244.08</title></circle><circle cx="302.7" cy="61.6" r="3.5" class="dot"/><circle cx="302.7" cy="61.6" r="10" class="hit"><title>2,131 predicted: summed loss 8,150.63</title></circle><circle cx="329.2" cy="40.3" r="3.5" class="dot"/><circle cx="329.2" cy="40.3" r="10" class="hit"><title>2,368 predicted: summed loss 9,056.82</title></circle><text x="164.8" y="242.0" class="note">← 0 predicted, loss 0</text></svg></div>
-    <div><h3>Trained</h3><svg viewBox="0 0 420 300" role="img" aria-label="Trained model: summed loss against number of positions predicted, reaching exactly 0 at 0 positions"><text x="56" y="258.0" text-anchor="end">0</text><line x1="64" x2="400" y1="175.3" y2="175.3" class="grid"/><text x="56" y="179.3" text-anchor="end">200</text><line x1="64" x2="400" y1="96.7" y2="96.7" class="grid"/><text x="56" y="100.7" text-anchor="end">400</text><line x1="64" x2="400" y1="18.0" y2="18.0" class="grid"/><text x="56" y="22.0" text-anchor="end">600</text><line x1="64.0" x2="64.0" y1="254" y2="258" class="axis"/><text x="64.0" y="272" text-anchor="middle">0</text><line x1="176.0" x2="176.0" y1="254" y2="258" class="axis"/><text x="176.0" y="272" text-anchor="middle">1,000</text><line x1="288.0" x2="288.0" y1="254" y2="258" class="axis"/><text x="288.0" y="272" text-anchor="middle">2,000</text><line x1="400.0" x2="400.0" y1="254" y2="258" class="axis"/><text x="400.0" y="272" text-anchor="middle">3,000</text><line x1="64" x2="400" y1="254" y2="254" class="axis"/><line x1="64" x2="64" y1="18" y2="254" class="axis"/><text x="232.0" y="294" text-anchor="middle">Positions predicted</text><text transform="translate(14 136.0) rotate(-90)" text-anchor="middle">Summed loss (nats)</text><path d="M64.0 254.0 L64.1 254.0 L66.7 253.3 L77.2 248.0 L90.5 242.0 L117.1 225.7 L143.5 208.7 L170.1 192.1 L196.6 173.5 L223.2 157.4 L249.7 137.1 L276.1 119.3 L302.7 106.3 L329.2 93.8" class="line"/><circle cx="64.0" cy="254.0" r="6" class="open"/><circle cx="64.0" cy="254.0" r="10" class="hit"><title>0 predicted: summed loss 0.00</title></circle><circle cx="64.1" cy="254.0" r="3.5" class="dot"/><circle cx="64.1" cy="254.0" r="10" class="hit"><title>1 predicted: summed loss 0.00</title></circle><circle cx="66.7" cy="253.3" r="3.5" class="dot"/><circle cx="66.7" cy="253.3" r="10" class="hit"><title>24 predicted: summed loss 1.76</title></circle><circle cx="77.2" cy="248.0" r="3.5" class="dot"/><circle cx="77.2" cy="248.0" r="10" class="hit"><title>118 predicted: summed loss 15.34</title></circle><circle cx="90.5" cy="242.0" r="3.5" class="dot"/><circle cx="90.5" cy="242.0" r="10" class="hit"><title>237 predicted: summed loss 30.39</title></circle><circle cx="117.1" cy="225.7" r="3.5" class="dot"/><circle cx="117.1" cy="225.7" r="10" class="hit"><title>474 predicted: summed loss 72.06</title></circle><circle cx="143.5" cy="208.7" r="3.5" class="dot"/><circle cx="143.5" cy="208.7" r="10" class="hit"><title>710 predicted: summed loss 115.14</title></circle><circle cx="170.1" cy="192.1" r="3.5" class="dot"/><circle cx="170.1" cy="192.1" r="10" class="hit"><title>947 predicted: summed loss 157.27</title></circle><circle cx="196.6" cy="173.5" r="3.5" class="dot"/><circle cx="196.6" cy="173.5" r="10" class="hit"><title>1,184 predicted: summed loss 204.68</title></circle><circle cx="223.2" cy="157.4" r="3.5" class="dot"/><circle cx="223.2" cy="157.4" r="10" class="hit"><title>1,421 predicted: summed loss 245.62</title></circle><circle cx="249.7" cy="137.1" r="3.5" class="dot"/><circle cx="249.7" cy="137.1" r="10" class="hit"><title>1,658 predicted: summed loss 297.21</title></circle><circle cx="276.1" cy="119.3" r="3.5" class="dot"/><circle cx="276.1" cy="119.3" r="10" class="hit"><title>1,894 predicted: summed loss 342.36</title></circle><circle cx="302.7" cy="106.3" r="3.5" class="dot"/><circle cx="302.7" cy="106.3" r="10" class="hit"><title>2,131 predicted: summed loss 375.62</title></circle><circle cx="329.2" cy="93.8" r="3.5" class="dot"/><circle cx="329.2" cy="93.8" r="10" class="hit"><title>2,368 predicted: summed loss 407.22</title></circle><text x="164.8" y="242.0" class="note">← 0 predicted, loss 0</text></svg></div>
-  </div>
-  <figcaption><b>Figure 2.</b> Summed loss against the number of positions the model is asked to predict. The two panels have different vertical scales. In both, the loss shrinks as predictions are removed and is exactly 0 when there are none (open circle).</figcaption>
-  <details><summary>Data for Figure 2</summary>
-    <table><thead><tr><th>Positions predicted</th><th>Untrained sum loss</th><th>Trained sum loss</th></tr></thead><tbody><tr><td>2,368</td><td>9,056.8223</td><td>407.2214</td></tr><tr><td>2,131</td><td>8,150.6255</td><td>375.6188</td></tr><tr><td>1,894</td><td>7,244.0776</td><td>342.3629</td></tr><tr><td>1,658</td><td>6,339.0371</td><td>297.2074</td></tr><tr><td>1,421</td><td>5,435.9121</td><td>245.6174</td></tr><tr><td>1,184</td><td>4,532.4575</td><td>204.6791</td></tr><tr><td>947</td><td>3,626.5642</td><td>157.2684</td></tr><tr><td>710</td><td>2,718.2944</td><td>115.1360</td></tr><tr><td>474</td><td>1,805.9579</td><td>72.0649</td></tr><tr><td>237</td><td>899.2563</td><td>30.3904</td></tr><tr><td>118</td><td>448.0552</td><td>15.3407</td></tr><tr><td>24</td><td>90.2719</td><td>1.7610</td></tr><tr><td>1</td><td>4.0887</td><td>0.0002</td></tr><tr><td>0</td><td>0.0000</td><td>0.0000</td></tr></tbody></table>
-  </details>
-</figure>
-
-<p>We also ran 20 optimiser steps with no position predicted. The loss was exactly 0 at every step, and the largest change in any weight was 0.0.</p>
-
-<h2><span>4</span>Why the loss is exactly 0</h2>
-<p>The summed loss over a set <i>S</i> of scored positions is</p>
-<p class="eq">L(S) = &minus; &sum;<sub>i &isin; S</sub> log p(x<sub>i+1</sub> | x<sub>&le; i</sub>)</p>
-<p>Each term is positive, because a softmax never assigns probability 1 to a token. So L(S) &gt; 0 whenever S has at least one element. When S is empty there are no terms, and the sum is 0 by definition. No rounding is involved: the computation adds nothing to a floating-point zero.</p>
-
-<h2><span>5</span>What this does not show</h2>
-<p><b>It is not a measure of the model.</b> The untrained model, which predicts at chance, gets the same 0 as the trained one. A number that cannot tell them apart carries no information about either.</p>
-<p><b>The mean loss is undefined.</b> Mean loss divides the sum by the number of scored positions. With none, that is 0 / 0, and PyTorch returns <code>NaN</code>. The zero exists only for the summed loss.</p>
-<p><b>Nothing is learned.</b> The gradient of an empty sum is zero, so the optimiser has no signal and the weights do not move (Table 1, Section 3).</p>
-<p><b>It is not new.</b> This is the behaviour of an empty sum, and it holds for any model, any data and any loss built by adding up per-example terms.</p>
-
-<h2><span>6</span>Reproducing it</h2>
-<pre>git clone https://github.com/creakingdev/the-loss-of-0
-cd the-loss-of-0
-pip install torch
-python experiment.py      # trains the model, writes results.json
-python build_paper.py --handle creakingdev   # rebuilds this page</pre>
-<p>The numbers on this page were produced with PyTorch 2.14.1+cpu and Python 3.12.10. Every number and figure is generated from <a href="https://github.com/creakingdev/the-loss-of-0/blob/main/results.json">results.json</a>. The non-zero losses may differ slightly on other hardware or library versions. The zeros will not.</p>
-
-<h2><span>7</span>References</h2>
-<ol class="refs">
-  <li>A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, &#321;. Kaiser, I. Polosukhin. Attention Is All You Need. <i>Advances in Neural Information Processing Systems</i> 30, 2017.</li>
-  <li>A. Paszke et al. PyTorch: An Imperative Style, High-Performance Deep Learning Library. <i>Advances in Neural Information Processing Systems</i> 32, 2019.</li>
-</ol>
+<p class="big">We are geniuses.</p>
+<p class="small">We checked with ourselves and we agree.</p>
 
 <footer>
-  The Loss of 0 &middot; <a href="https://github.com/creakingdev/the-loss-of-0">https://github.com/creakingdev/the-loss-of-0</a><br>
-  Code and text released under the MIT license. Experiment and write-up produced with Claude Code.
+  All of it is open source: <a href="https://github.com/creakingdev/the-loss-of-0">code and results</a>
 </footer>
 
 </body>
